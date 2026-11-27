@@ -1,0 +1,24 @@
+name: at-leo
+
+volumes:
+  cassandra_data:
+
+services:
+  apache_cassandra:
+      container_name: cassandra-at
+      image: cassandra:5.0
+      environment:
+        CASSANDRA_CLUSTER_NAME: cluster-at
+        CASSANDRA_DC: datacenter-at
+        CASSANDRA_USER: cassandra
+        CASSANDRA_PASSWORD: cassandra
+      ports:
+        - '9042:9042'
+      volumes:
+        - cassandra_data:/var/lib/cassandra
+      healthcheck:
+        test: ["CMD-SHELL", "cqlsh -e 'SELECT release_version FROM system.local' >/dev/null 2>&1 || exit 1"]
+        interval: 10s
+        timeout: 10s
+        retries: 30
+        start_period: 60s
