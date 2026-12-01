@@ -24,7 +24,7 @@ services:
       environment:
         CASSANDRA_CLUSTER_NAME: cluster-at
         CASSANDRA_DC: datacenter-at
-        CASSANDRA_SEEDS: cassandra1 # O node cassandra1 é o ponto inicial de descoberta, os outros nodes se conectam nele pra conhecer os outros nodes do Cluster.
+        CASSANDRA_SEEDS: cassandra1 # O node cassandra1 é o ponto inicial de descoberta, os outros nodes se conectam nele.
         MAX_HEAP_SIZE: 512M  # Essas variáveis controlam a quantidade de memória RAM que o Cassandra usa.
         HEAP_NEWSIZE: 100M 
       ports:
