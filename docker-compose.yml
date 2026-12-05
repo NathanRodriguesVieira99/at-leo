@@ -17,6 +17,9 @@ networks:
 # comando para rodar o cqlsh direto no container:
 # docker exec -it cassandra-at-1 cqlsh
 
+
+
+# A ideia inicial seria usar um Cluster Cassandra com 3 Nodes mas nem foi utilizado...
 services:
   cassandra1:
       container_name: cassandra-at-1
