@@ -1,0 +1,495 @@
+Conexão: 22 - 49
+Custo: 3
+Grupos independentes restantes: 99
+Grupos unidos (representantes): 22 e 49 -> 22
+
+Conexão: 59 - 92
+Custo: 4
+Grupos independentes restantes: 98
+Grupos unidos (representantes): 59 e 92 -> 59
+
+Conexão: 44 - 45
+Custo: 7
+Grupos independentes restantes: 97
+Grupos unidos (representantes): 44 e 45 -> 44
+
+Conexão: 29 - 76
+Custo: 8
+Grupos independentes restantes: 96
+Grupos unidos (representantes): 29 e 76 -> 29
+
+Conexão: 42 - 76
+Custo: 17
+Grupos independentes restantes: 95
+Grupos unidos (representantes): 42 e 29 -> 29
+
+Conexão: 15 - 52
+Custo: 22
+Grupos independentes restantes: 94
+Grupos unidos (representantes): 15 e 52 -> 15
+
+Conexão: 1 - 2
+Custo: 26
+Grupos independentes restantes: 93
+Grupos unidos (representantes): 1 e 2 -> 1
+
+Conexão: 14 - 75
+Custo: 27
+Grupos independentes restantes: 92
+Grupos unidos (representantes): 14 e 75 -> 14
+
+Conexão: 10 - 11
+Custo: 28
+Grupos independentes restantes: 91
+Grupos unidos (representantes): 10 e 11 -> 10
+
+Conexão: 1 - 8
+Custo: 31
+Grupos independentes restantes: 90
+Grupos unidos (representantes): 1 e 8 -> 1
+
+Conexão: 40 - 57
+Custo: 35
+Grupos independentes restantes: 89
+Grupos unidos (representantes): 40 e 57 -> 40
+
+Conexão: 71 - 98
+Custo: 38
+Grupos independentes restantes: 88
+Grupos unidos (representantes): 71 e 98 -> 71
+
+Conexão: 11 - 77
+Custo: 41
+Grupos independentes restantes: 87
+Grupos unidos (representantes): 10 e 77 -> 10
+
+Conexão: 75 - 77
+Custo: 41
+Grupos independentes restantes: 86
+Grupos unidos (representantes): 14 e 10 -> 10
+
+Conexão: 5 - 36
+Custo: 47
+Grupos independentes restantes: 85
+Grupos unidos (representantes): 5 e 36 -> 5
+
+Conexão: 4 - 19
+Custo: 48
+Grupos independentes restantes: 84
+Grupos unidos (representantes): 4 e 19 -> 4
+
+Conexão: 24 - 60
+Custo: 52
+Grupos independentes restantes: 83
+Grupos unidos (representantes): 24 e 60 -> 24
+
+Conexão: 70 - 96
+Custo: 54
+Grupos independentes restantes: 82
+Grupos unidos (representantes): 70 e 96 -> 70
+
+Conexão: 77 - 87
+Custo: 54
+Grupos independentes restantes: 81
+Grupos unidos (representantes): 10 e 87 -> 10
+
+Conexão: 50 - 58
+Custo: 58
+Grupos independentes restantes: 80
+Grupos unidos (representantes): 50 e 58 -> 50
+
+Conexão: 41 - 96
+Custo: 59
+Grupos independentes restantes: 79
+Grupos unidos (representantes): 41 e 70 -> 70
+
+Conexão: 81 - 91
+Custo: 61
+Grupos independentes restantes: 78
+Grupos unidos (representantes): 81 e 91 -> 81
+
+Conexão: 10 - 19
+Custo: 62
+Grupos independentes restantes: 77
+Grupos unidos (representantes): 10 e 4 -> 10
+
+Conexão: 17 - 72
+Custo: 62
+Grupos independentes restantes: 76
+Grupos unidos (representantes): 17 e 72 -> 17
+
+Conexão: 29 - 32
+Custo: 66
+Grupos independentes restantes: 75
+Grupos unidos (representantes): 29 e 32 -> 29
+
+Conexão: 18 - 62
+Custo: 68
+Grupos independentes restantes: 74
+Grupos unidos (representantes): 18 e 62 -> 18
+
+Conexão: 9 - 77
+Custo: 70
+Grupos independentes restantes: 73
+Grupos unidos (representantes): 9 e 10 -> 10
+
+Conexão: 27 - 73
+Custo: 71
+Grupos independentes restantes: 72
+Grupos unidos (representantes): 27 e 73 -> 27
+
+Conexão: 48 - 85
+Custo: 71
+Grupos independentes restantes: 71
+Grupos unidos (representantes): 48 e 85 -> 48
+
+Conexão: 29 - 84
+Custo: 71
+Grupos independentes restantes: 70
+Grupos unidos (representantes): 29 e 84 -> 29
+
+Conexão: 47 - 56
+Custo: 72
+Grupos independentes restantes: 69
+Grupos unidos (representantes): 47 e 56 -> 47
+
+Conexão: 59 - 90
+Custo: 73
+Grupos independentes restantes: 68
+Grupos unidos (representantes): 59 e 90 -> 59
+
+Conexão: 57 - 92
+Custo: 76
+Grupos independentes restantes: 67
+Grupos unidos (representantes): 40 e 59 -> 59
+
+Conexão: 20 - 84
+Custo: 77
+Grupos independentes restantes: 66
+Grupos unidos (representantes): 20 e 29 -> 29
+
+Conexão: 22 - 100
+Custo: 79
+Grupos independentes restantes: 65
+Grupos unidos (representantes): 22 e 100 -> 22
+
+Conexão: 22 - 23
+Custo: 81
+Grupos independentes restantes: 64
+Grupos unidos (representantes): 22 e 23 -> 22
+
+Conexão: 19 - 38
+Custo: 82
+Grupos independentes restantes: 63
+Grupos unidos (representantes): 10 e 38 -> 10
+
+Conexão: 8 - 66
+Custo: 83
+Grupos independentes restantes: 62
+Grupos unidos (representantes): 1 e 66 -> 1
+
+Conexão: 5 - 6
+Custo: 90
+Grupos independentes restantes: 61
+Grupos unidos (representantes): 5 e 6 -> 5
+
+Conexão: 30 - 96
+Custo: 93
+Grupos independentes restantes: 60
+Grupos unidos (representantes): 30 e 70 -> 70
+
+Conexão: 47 - 72
+Custo: 93
+Grupos independentes restantes: 59
+Grupos unidos (representantes): 47 e 17 -> 47
+
+Conexão: 17 - 94
+Custo: 93
+Grupos independentes restantes: 58
+Grupos unidos (representantes): 47 e 94 -> 47
+
+Conexão: 53 - 71
+Custo: 96
+Grupos independentes restantes: 57
+Grupos unidos (representantes): 53 e 71 -> 71
+
+Conexão: 3 - 58
+Custo: 96
+Grupos independentes restantes: 56
+Grupos unidos (representantes): 3 e 50 -> 50
+
+Conexão: 9 - 43
+Custo: 97
+Grupos independentes restantes: 55
+Grupos unidos (representantes): 10 e 43 -> 10
+
+Conexão: 12 - 56
+Custo: 99
+Grupos independentes restantes: 54
+Grupos unidos (representantes): 12 e 47 -> 47
+
+Conexão: 13 - 25
+Custo: 100
+Grupos independentes restantes: 53
+Grupos unidos (representantes): 13 e 25 -> 13
+
+Conexão: 15 - 64
+Custo: 100
+Grupos independentes restantes: 52
+Grupos unidos (representantes): 15 e 64 -> 15
+
+Conexão: 79 - 95
+Custo: 102
+Grupos independentes restantes: 51
+Grupos unidos (representantes): 79 e 95 -> 79
+
+Conexão: 54 - 84
+Custo: 102
+Grupos independentes restantes: 50
+Grupos unidos (representantes): 54 e 29 -> 29
+
+Conexão: 13 - 57
+Custo: 103
+Grupos independentes restantes: 49
+Grupos unidos (representantes): 13 e 59 -> 59
+
+Conexão: 11 - 23
+Custo: 105
+Grupos independentes restantes: 48
+Grupos unidos (representantes): 10 e 22 -> 10
+
+Conexão: 42 - 86
+Custo: 108
+Grupos independentes restantes: 47
+Grupos unidos (representantes): 29 e 86 -> 29
+
+Conexão: 55 - 88
+Custo: 111
+Grupos independentes restantes: 46
+Grupos unidos (representantes): 55 e 88 -> 55
+
+Conexão: 66 - 76
+Custo: 112
+Grupos independentes restantes: 45
+Grupos unidos (representantes): 1 e 29 -> 29
+
+Conexão: 45 - 56
+Custo: 114
+Grupos independentes restantes: 44
+Grupos unidos (representantes): 44 e 47 -> 47
+
+Conexão: 18 - 34
+Custo: 119
+Grupos independentes restantes: 43
+Grupos unidos (representantes): 18 e 34 -> 18
+
+Conexão: 53 - 84
+Custo: 120
+Grupos independentes restantes: 42
+Grupos unidos (representantes): 71 e 29 -> 29
+
+Conexão: 11 - 32
+Custo: 122
+Grupos independentes restantes: 41
+Grupos unidos (representantes): 10 e 29 -> 10
+
+Conexão: 5 - 64
+Custo: 130
+Grupos independentes restantes: 40
+Grupos unidos (representantes): 5 e 15 -> 5
+
+Conexão: 7 - 34
+Custo: 130
+Grupos independentes restantes: 39
+Grupos unidos (representantes): 7 e 18 -> 18
+
+Conexão: 19 - 36
+Custo: 134
+Grupos independentes restantes: 38
+Grupos unidos (representantes): 10 e 5 -> 10
+
+Conexão: 29 - 73
+Custo: 142
+Grupos independentes restantes: 37
+Grupos unidos (representantes): 10 e 27 -> 10
+
+Conexão: 34 - 68
+Custo: 143
+Grupos independentes restantes: 36
+Grupos unidos (representantes): 18 e 68 -> 18
+
+Conexão: 58 - 69
+Custo: 144
+Grupos independentes restantes: 35
+Grupos unidos (representantes): 50 e 69 -> 50
+
+Conexão: 59 - 67
+Custo: 147
+Grupos independentes restantes: 34
+Grupos unidos (representantes): 59 e 67 -> 59
+
+Conexão: 2 - 93
+Custo: 148
+Grupos independentes restantes: 33
+Grupos unidos (representantes): 10 e 93 -> 10
+
+Conexão: 59 - 71
+Custo: 149
+Grupos independentes restantes: 32
+Grupos unidos (representantes): 59 e 10 -> 10
+
+Conexão: 42 - 78
+Custo: 152
+Grupos independentes restantes: 31
+Grupos unidos (representantes): 10 e 78 -> 10
+
+Conexão: 80 - 96
+Custo: 159
+Grupos independentes restantes: 30
+Grupos unidos (representantes): 80 e 70 -> 70
+
+Conexão: 71 - 96
+Custo: 160
+Grupos independentes restantes: 29
+Grupos unidos (representantes): 10 e 70 -> 10
+
+Conexão: 9 - 21
+Custo: 160
+Grupos independentes restantes: 28
+Grupos unidos (representantes): 10 e 21 -> 10
+
+Conexão: 56 - 91
+Custo: 162
+Grupos independentes restantes: 27
+Grupos unidos (representantes): 47 e 81 -> 47
+
+Conexão: 7 - 20
+Custo: 162
+Grupos independentes restantes: 26
+Grupos unidos (representantes): 18 e 10 -> 10
+
+Conexão: 34 - 82
+Custo: 166
+Grupos independentes restantes: 25
+Grupos unidos (representantes): 10 e 82 -> 10
+
+Conexão: 24 - 43
+Custo: 167
+Grupos independentes restantes: 24
+Grupos unidos (representantes): 24 e 10 -> 10
+
+Conexão: 16 - 51
+Custo: 168
+Grupos independentes restantes: 23
+Grupos unidos (representantes): 16 e 51 -> 16
+
+Conexão: 48 - 99
+Custo: 172
+Grupos independentes restantes: 22
+Grupos unidos (representantes): 48 e 99 -> 48
+
+Conexão: 26 - 33
+Custo: 178
+Grupos independentes restantes: 21
+Grupos unidos (representantes): 26 e 33 -> 26
+
+Conexão: 21 - 31
+Custo: 178
+Grupos independentes restantes: 20
+Grupos unidos (representantes): 10 e 31 -> 10
+
+Conexão: 30 - 47
+Custo: 184
+Grupos independentes restantes: 19
+Grupos unidos (representantes): 10 e 47 -> 10
+
+Conexão: 50 - 74
+Custo: 195
+Grupos independentes restantes: 18
+Grupos unidos (representantes): 50 e 74 -> 50
+
+Conexão: 36 - 51
+Custo: 195
+Grupos independentes restantes: 17
+Grupos unidos (representantes): 10 e 16 -> 10
+
+Conexão: 78 - 99
+Custo: 204
+Grupos independentes restantes: 16
+Grupos unidos (representantes): 10 e 48 -> 10
+
+Conexão: 6 - 46
+Custo: 216
+Grupos independentes restantes: 15
+Grupos unidos (representantes): 10 e 46 -> 10
+
+Conexão: 37 - 78
+Custo: 216
+Grupos independentes restantes: 14
+Grupos unidos (representantes): 37 e 10 -> 10
+
+Conexão: 41 - 65
+Custo: 218
+Grupos independentes restantes: 13
+Grupos unidos (representantes): 10 e 65 -> 10
+
+Conexão: 24 - 63
+Custo: 218
+Grupos independentes restantes: 12
+Grupos unidos (representantes): 10 e 63 -> 10
+
+Conexão: 10 - 69
+Custo: 219
+Grupos independentes restantes: 11
+Grupos unidos (representantes): 10 e 50 -> 10
+
+Conexão: 35 - 54
+Custo: 221
+Grupos independentes restantes: 10
+Grupos unidos (representantes): 35 e 10 -> 10
+
+Conexão: 55 - 100
+Custo: 225
+Grupos independentes restantes: 9
+Grupos unidos (representantes): 55 e 10 -> 10
+
+Conexão: 33 - 40
+Custo: 237
+Grupos independentes restantes: 8
+Grupos unidos (representantes): 26 e 10 -> 10
+
+Conexão: 28 - 81
+Custo: 271
+Grupos independentes restantes: 7
+Grupos unidos (representantes): 28 e 10 -> 10
+
+Conexão: 81 - 97
+Custo: 306
+Grupos independentes restantes: 6
+Grupos unidos (representantes): 10 e 97 -> 10
+
+Conexão: 83 - 86
+Custo: 308
+Grupos independentes restantes: 5
+Grupos unidos (representantes): 83 e 10 -> 10
+
+Conexão: 73 - 79
+Custo: 309
+Grupos independentes restantes: 4
+Grupos unidos (representantes): 10 e 79 -> 10
+
+Conexão: 83 - 89
+Custo: 349
+Grupos independentes restantes: 3
+Grupos unidos (representantes): 10 e 89 -> 10
+
+Conexão: 21 - 61
+Custo: 411
+Grupos independentes restantes: 2
+Grupos unidos (representantes): 10 e 61 -> 10
+
+Conexão: 39 - 93
+Custo: 520
+Grupos independentes restantes: 1
+Grupos unidos (representantes): 39 e 10 -> 10
+
