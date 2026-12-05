@@ -1,4 +1,3 @@
-from pathlib import Path
 from cassandra.concurrent import execute_concurrent_with_args
 from cassandra.cluster import Cluster
 
