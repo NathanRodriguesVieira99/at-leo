@@ -2,8 +2,6 @@ name: at-pb
 
 volumes:
   cassandra1_data:
-  cassandra2_data:
-  cassandra3_data:
 
 networks:
   at-cassandra-net:
@@ -19,14 +17,14 @@ networks:
 
 
 
-# A ideia inicial seria usar um Cluster Cassandra com 3 Nodes mas nem foi utilizado...
+# Nó único para o ambiente local da Questão 1.
 services:
   cassandra1:
       container_name: cassandra-at-1
       image: cassandra:5.0
       environment:
         CASSANDRA_CLUSTER_NAME: cluster-at
-        CASSANDRA_DC: datacenter-at
+        CASSANDRA_DC: datacenter1
         CASSANDRA_SEEDS: cassandra1 # O node cassandra1 é o ponto inicial de descoberta, os outros nodes se conectam nele.
         MAX_HEAP_SIZE: 512M  # Essas variáveis controlam a quantidade de memória RAM que o Cassandra usa.
         HEAP_NEWSIZE: 100M 
@@ -36,54 +34,6 @@ services:
         - cassandra1_data:/var/lib/cassandra
       networks:
          - at-cassandra-net
-      healthcheck:
-        test: ["CMD-SHELL", "cqlsh -e 'SELECT release_version FROM system.local' >/dev/null 2>&1 || exit 1"]
-        interval: 10s
-        timeout: 10s
-        retries: 30
-        start_period: 60s
-
-# Adicionei depends_on pois estava acontecendo um conflito ao subir os nodes, não é a melhor solução. Em prod se usaria K8s ou algo assim.
-# Fonte: IA do google quando eu pesquisei. Eu li as respostas e acabei mandando esse docker-compose, então ela sugeriu e eu apliquei... funcionou, mas com ressalvas! 
-  cassandra2:
-      container_name: cassandra-at-2
-      image: cassandra:5.0
-      environment:
-        CASSANDRA_CLUSTER_NAME: cluster-at
-        CASSANDRA_DC: datacenter-at
-        CASSANDRA_SEEDS: cassandra1 
-        MAX_HEAP_SIZE: 512M
-        HEAP_NEWSIZE: 100M
-      volumes:
-        - cassandra2_data:/var/lib/cassandra
-      networks:
-         - at-cassandra-net
-      depends_on:
-          cassandra1:
-              condition: service_healthy
-      healthcheck:
-        test: ["CMD-SHELL", "cqlsh -e 'SELECT release_version FROM system.local' >/dev/null 2>&1 || exit 1"]
-        interval: 10s
-        timeout: 10s
-        retries: 30
-        start_period: 60s
-
-  cassandra3:
-      container_name: cassandra-at-3
-      image: cassandra:5.0
-      environment:
-        CASSANDRA_CLUSTER_NAME: cluster-at
-        CASSANDRA_DC: datacenter-at
-        CASSANDRA_SEEDS: cassandra1
-        MAX_HEAP_SIZE: 512M
-        HEAP_NEWSIZE: 100M
-      volumes:
-        - cassandra3_data:/var/lib/cassandra
-      networks:
-         - at-cassandra-net
-      depends_on:
-          cassandra2:
-              condition: service_healthy
       healthcheck:
         test: ["CMD-SHELL", "cqlsh -e 'SELECT release_version FROM system.local' >/dev/null 2>&1 || exit 1"]
         interval: 10s

@@ -2,10 +2,19 @@ import math
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-
-from .bloom_filter import (BloomFilter, DEFINITIVAMENTE_DESCONHECIDO, POSSIVELMENTE_CONHECIDO,
-                           dimensionar, localizar, marcar_posicao, verificar_posicao)
+from unittest.mock import Mock, patch
+from .bloom_filter import (
+    BloomFilter,
+    DEFINITIVAMENTE_DESCONHECIDO,
+    POSSIVELMENTE_CONHECIDO,
+    dimensionar,
+    localizar,
+    marcar_posicao,
+    verificar_posicao,
+)
+from .database import create_history_batch_lookup, create_history_lookup
 from .integracao import Metricas, ler_ids, processar_consultas
+from .processamento import carregar_historico_no_filtro, executar_configuracao
 
 
 class TestSentinela(unittest.TestCase):
@@ -53,8 +62,7 @@ class TestSentinela(unittest.TestCase):
     def test_falha_do_banco_nao_e_ausencia(self):
         filtro = BloomFilter(10, 0.01)
         filtro.inserir("Ana")
-        def indisponivel(item):
-            raise TimeoutError("banco indisponível")
+        indisponivel = Mock(side_effect=TimeoutError("banco indisponível"))
         metricas = Metricas()
         with self.assertRaises(TimeoutError):
             list(processar_consultas(filtro, ["Ana"], indisponivel, metricas))
@@ -65,6 +73,97 @@ class TestSentinela(unittest.TestCase):
             arq = Path(pasta) / "ids.txt"
             arq.write_bytes("ID-á\r\n\nID-02".encode("utf-8-sig"))
             self.assertEqual(list(ler_ids(arq)), ["ID-á", "ID-02"])
+
+    def test_consulta_definitiva_cassandra(self):
+        session = Mock()
+        consulta = Mock(name="consulta_preparada")
+        session.prepare.return_value = consulta
+        session.execute.return_value.one.side_effect = [
+            Mock(),
+            None,
+        ]
+
+        existe = create_history_lookup(session)
+
+        self.assertTrue(existe("USR-8F31A92C"))
+        self.assertFalse(existe("USR-DESCONHECIDO"))
+        session.prepare.assert_called_once_with(
+            "SELECT identificador FROM historico WHERE identificador = ?"
+        )
+        self.assertEqual(
+            session.execute.call_args_list[0].args,
+            (consulta, ("USR-8F31A92C",)),
+        )
+
+    def test_consulta_definitiva_cassandra_em_lote(self):
+        session = Mock()
+        consulta = Mock(name="consulta_preparada")
+        session.prepare.return_value = consulta
+        encontrado = Mock()
+        encontrado.one.return_value = Mock()
+        ausente = Mock()
+        ausente.one.return_value = None
+
+        with patch(
+            "questao1.database.execute_concurrent_with_args",
+            return_value=iter([(True, encontrado), (True, ausente)]),
+        ) as executar:
+            buscar = create_history_batch_lookup(session, concurrency=20)
+            self.assertEqual(
+                list(buscar(["USR-1", "USR-2"])),
+                [True, False],
+            )
+
+        self.assertEqual(executar.call_args.kwargs["concurrency"], 20)
+        self.assertTrue(executar.call_args.kwargs["raise_on_first_error"])
+
+    def test_carregamento_historico_no_filtro(self):
+        with TemporaryDirectory() as pasta:
+            arq = Path(pasta) / "historico.txt"
+            arq.write_text(
+                "USR-001\nUSR-002\n\nUSR-003\n",
+                encoding="utf-8",
+            )
+            filtro = BloomFilter(10, 0.01)
+
+            processados = carregar_historico_no_filtro(arq, filtro)
+
+            self.assertEqual(processados, 3)
+            for identificador in ("USR-001", "USR-002", "USR-003"):
+                self.assertEqual(
+                    filtro.consultar(identificador),
+                    POSSIVELMENTE_CONHECIDO,
+                )
+
+    def test_experimento_gera_detalhes_e_metricas(self):
+        with TemporaryDirectory() as pasta:
+            pasta = Path(pasta)
+            historico = pasta / "historico.txt"
+            consultas = pasta / "consultas.txt"
+            detalhe = pasta / "detalhes.csv"
+            historico.write_text("ID-1\nID-2\nID-3\nID-4\n", encoding="utf-8")
+            consultas.write_text(
+                "ID-1\nID-2\nID-3\nID-4\nDESCONHECIDO-1\nDESCONHECIDO-2\n",
+                encoding="utf-8",
+            )
+            conhecidos = {"ID-1", "ID-2", "ID-3", "ID-4"}
+
+            resultado = executar_configuracao(
+                historico=historico,
+                consultas=consultas,
+                registros_esperados=4,
+                taxa=0.05,
+                buscar_em_lote=lambda ids: (identificador in conhecidos for identificador in ids),
+                arquivo_detalhado=detalhe,
+            )
+
+            self.assertEqual(resultado["consultas_processadas"], 6)
+            self.assertEqual(resultado["verificacoes_definitivas"], 4)
+            self.assertEqual(resultado["consultas_dispensadas"], 2)
+            self.assertEqual(resultado["alarmes_falsos"], 0)
+            self.assertEqual(resultado["taxa_observada"], 0)
+            self.assertTrue(detalhe.is_file())
+            self.assertEqual(len(detalhe.read_text(encoding="utf-8-sig").splitlines()), 7)
 
 
 if __name__ == "__main__":

@@ -18,7 +18,7 @@ def load_history_file(session, path):
     )
 
     def rows():
-        with path.open("r", encoding="utf-8") as history_file:
+        with path.open("r", encoding="utf-8-sig") as history_file:
             for line in history_file:
                 identifier = line.rstrip("\r\n")
                 if identifier:
@@ -28,7 +28,7 @@ def load_history_file(session, path):
         session,  
         insert,
         rows(),
-        concurrency=2000, # 
+        concurrency=1000,
         raise_on_first_error=True,
         results_generator=True,
     )
@@ -36,9 +36,42 @@ def load_history_file(session, path):
     processed = 0
     for _ in results:
         processed += 1
-        if processed % 100_000 == 0:
-            print(f"Processados: {processed:,}")
-
     return processed
-  
+
+
+def create_history_lookup(session):
+    lookup = session.prepare(
+        "SELECT identificador FROM historico WHERE identificador = ?"
+    )
+
+    def exists(identifier):
+        row = session.execute(lookup, (identifier,)).one()
+        return row is not None
+
+    return exists
+
+
+def create_history_batch_lookup(session, concurrency=100):
+    if concurrency < 1:
+        raise ValueError("A concorrência deve ser maior que zero.")
+
+    lookup = session.prepare(
+        "SELECT identificador FROM historico WHERE identificador = ?"
+    )
+
+    def exists_many(identifiers):
+        results = execute_concurrent_with_args(
+            session,
+            lookup,
+            ((identifier,) for identifier in identifiers),
+            concurrency=concurrency,
+            raise_on_first_error=True,
+            results_generator=True,
+        )
+        for success, result in results:
+            if not success:
+                raise RuntimeError("Falha na consulta ao Cassandra.")
+            yield result.one() is not None
+
+    return exists_many
 

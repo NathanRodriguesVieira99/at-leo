@@ -1,0 +1,4 @@
+﻿taxa_desejada,memoria_filtro_mib,tempo_historico_segundos,tempo_consultas_segundos,consultas_processadas,consultas_dispensadas,verificacoes_definitivas,alarmes_falsos,taxa_observada,arquivo_detalhado
+0.05,1.489396095275879,12.710527899998851,90.61985920000006,500000,237400,262600,12600,0.0504,resultados\detalhes_A.csv
+0.01,2.2871389389038086,20.910239199998614,86.09769679999954,500000,247496,252504,2504,0.010016,resultados\detalhes_B.csv
+0.001,3.427896499633789,29.32352819999869,90.83553250000114,500000,249739,250261,261,0.001044,resultados\detalhes_C.csv

@@ -2,11 +2,31 @@
 
 from collections.abc import Iterable, Iterator
 
-from .funcoes import (localizar, marcar_posicao, verificar_posicao, dimensionar,
-                      gerar_posicoes, inserir, consultar)
+from .funcoes import (
+    consultar,
+    dimensionar,
+    gerar_posicoes,
+    inserir,
+    localizar,
+    marcar_posicao,
+    verificar_posicao,
+)
 
 DEFINITIVAMENTE_DESCONHECIDO = "DEFINITIVAMENTE_DESCONHECIDO"
 POSSIVELMENTE_CONHECIDO = "POSSIVELMENTE_CONHECIDO"
+
+__all__ = [
+    "BloomFilter",
+    "DEFINITIVAMENTE_DESCONHECIDO",
+    "POSSIVELMENTE_CONHECIDO",
+    "consultar",
+    "dimensionar",
+    "gerar_posicoes",
+    "inserir",
+    "localizar",
+    "marcar_posicao",
+    "verificar_posicao",
+]
 
 
 class BloomFilter:
