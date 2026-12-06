@@ -48,4 +48,5 @@ A função `processar_consultas` recebe o filtro já carregado, os identificador
 
 ## Relatório técnico
 
-O relatório apresenta o dimensionamento do filtro e compara três taxas de falsos positivos (5%, 1% e 0,1%) para 2 milhões de registros e 500 mil consultas. As medições foram realizadas localmente com SQLite na etapa de confirmação. [Abrir o relatório da questão 1 (PDF)](relatorio/relatorio_q1.pdf)
+O relatório apresenta o dimensionamento do filtro e compara três taxas de falsos positivos (5%, 1% e 0,1%) para 2 milhões de registros e 500 mil consultas. Os resultados com Cassandra serão publicados após os testes de integração.
+
