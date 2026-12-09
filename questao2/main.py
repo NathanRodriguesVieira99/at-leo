@@ -14,7 +14,7 @@ def ler_rede(caminho):
         conexoes = []
         for _ in range(m):
             a, b, c = map(int, arquivo.readline().split())
-            if not (1 <= a <= n and 1 <= b <= n and c >= 0):
+            if not (1 <= a <= n and 1 <= b <= n and c > 0):
                 raise ValueError('Conexão inválida.')
             conexoes.append((a, b, c))
         if arquivo.read().strip():
