@@ -1,5 +1,4 @@
 import csv
-from collections.abc import Callable, Iterable, Iterator
 from itertools import islice
 from pathlib import Path
 from time import perf_counter
@@ -14,7 +13,7 @@ def carregar_historico_no_filtro(
     caminho: Path,
     filtro: BloomFilter,
     mostrar_progresso: bool = True,
-) -> int:
+):
     processados = 0
     for identificador in ler_ids(caminho):
         filtro.inserir(identificador)
@@ -24,7 +23,7 @@ def carregar_historico_no_filtro(
     return processados
 
 
-def _lotes(itens: Iterable[str], tamanho: int) -> Iterator[list[str]]:
+def _lotes(itens, tamanho: int):
     iterador = iter(itens)
     while lote := list(islice(iterador, tamanho)):
         yield lote
@@ -35,9 +34,9 @@ def executar_configuracao(
     consultas: Path,
     registros_esperados: int,
     taxa: float,
-    buscar_em_lote: Callable[[Iterable[str]], Iterable[bool]],
+    buscar_em_lote,
     arquivo_detalhado: Path,
-) -> dict[str, int | float | str | None]:
+):
     filtro = BloomFilter(registros_esperados, taxa)
     inicio = perf_counter()
     processados = carregar_historico_no_filtro(
