@@ -1,5 +1,4 @@
 import csv
-from collections.abc import Iterable
 from pathlib import Path
 
 from .database import create_history_batch_lookup
@@ -15,9 +14,9 @@ def executar_configuracoes(
     registros_esperados: int,
     saida: Path,
     concorrencia_consultas: int,
-    configuracoes: Iterable[tuple[str, float]],
-    nome_relatorio: str,
-) -> None:
+    configuracoes,
+    nome_relatorio,
+):
     saida.mkdir(parents=True, exist_ok=True)
     buscar_em_lote = create_history_batch_lookup(
         session,
@@ -81,7 +80,7 @@ def executar_configuracao_personalizada(
     taxa: float,
     saida: Path,
     concorrencia_consultas: int,
-) -> None:
+):
     executar_configuracoes(
         session,
         historico,
