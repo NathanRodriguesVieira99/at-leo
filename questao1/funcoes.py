@@ -48,7 +48,7 @@ def consultar(vetor, identificador, total_bits, quantidade_hashes):
     for indice in range(quantidade_hashes):
         posicao = calcular_posicao(identificador, indice, total_bits)
         if not verificar_posicao(vetor, posicao):
-            return "DEFINITIVAMENTE_DESCONHECIDO"
+            return "DEFINITIVAMENTE_DESCONHECIDO" #Bit zerado 
     return "POSSIVELMENTE_CONHECIDO"
 
 

@@ -1,13 +1,10 @@
 """Interface para um repositório definitivo, inclusive Cassandra."""
-
-from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass
-from pathlib import Path
 
 from .bloom_filter import BloomFilter, DEFINITIVAMENTE_DESCONHECIDO
 
 
-def ler_ids(caminho: Path) -> Iterator[str]:
+def ler_ids(caminho):
     with caminho.open(encoding="utf-8-sig") as arquivo:
         for linha in arquivo:
             identificador = linha.rstrip("\r\n")
@@ -30,10 +27,10 @@ class Metricas:
 
 def processar_consultas(
     filtro: BloomFilter,
-    identificadores: Iterable[str],
-    existe_no_banco: Callable[[str], bool],
-    metricas: Metricas,
-) -> Iterator[tuple[str, str, str]]:
+    identificadores,
+    existe_no_banco,
+    metricas
+):
     for identificador, classe in filtro.consultar_lote(identificadores):
         if classe == DEFINITIVAMENTE_DESCONHECIDO:
             definitivo = "DISPENSADA"

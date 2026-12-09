@@ -84,7 +84,7 @@ def executar_configuracao(
                         definitivo = "ENCONTRADO"
                     else:
                         definitivo = "NÃO_ENCONTRADO"
-                        metricas.falsos_positivos += 1
+                        metricas.falsos_positivos += 1 #onde há o aumento de falsos positivos após a resposta do banco
 
                 metricas.consultas += 1
                 linhas.append((identificador, classificacao, definitivo))
