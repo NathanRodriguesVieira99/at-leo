@@ -1,3 +1,4 @@
+from bitarray import bitarray
 import math
 import unittest
 from pathlib import Path
@@ -8,7 +9,6 @@ from .bloom_filter import (
     DEFINITIVAMENTE_DESCONHECIDO,
     POSSIVELMENTE_CONHECIDO,
     dimensionar,
-    localizar,
     marcar_posicao,
     verificar_posicao,
 )
@@ -19,13 +19,17 @@ from .processamento import carregar_historico_no_filtro, executar_configuracao
 
 class TestSentinela(unittest.TestCase):
     def test_marcacao_preserva_vizinhos(self):
-        vetor = bytearray(2)
-        self.assertEqual(localizar(14), (1, 6))
+        vetor = bitarray(16)
+        vetor.setall(0)
+
         for pos in (7, 8, 14, 14):
             marcar_posicao(vetor, pos)
-        self.assertEqual(list(vetor), [128, 65])
-        self.assertFalse(verificar_posicao(vetor, 9))
+
+        self.assertEqual(vetor.count(1), 3)
+        self.assertTrue(verificar_posicao(vetor, 7))
+        self.assertTrue(verificar_posicao(vetor, 8))
         self.assertTrue(verificar_posicao(vetor, 14))
+        self.assertFalse(verificar_posicao(vetor, 9))
 
     def test_dimensionamento(self):
         for p in (0.05, 0.01, 0.001):

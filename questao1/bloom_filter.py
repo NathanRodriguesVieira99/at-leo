@@ -1,11 +1,10 @@
-"""Filtro em memória. Use a mesma instância para carregar e consultar."""
+from bitarray import bitarray
 
 from .funcoes import (
     consultar,
     dimensionar,
     gerar_posicoes,
     inserir,
-    localizar,
     marcar_posicao,
     verificar_posicao,
 )
@@ -21,7 +20,6 @@ __all__ = [
     "dimensionar",
     "gerar_posicoes",
     "inserir",
-    "localizar",
     "marcar_posicao",
     "verificar_posicao",
 ]
@@ -30,7 +28,8 @@ __all__ = [
 class BloomFilter:
     def __init__(self, registros_esperados: int, taxa: float):
         self.total_bits, self.quantidade_hashes = dimensionar(registros_esperados, taxa)
-        self.vetor = bytearray((self.total_bits + 7) // 8)
+        self.vetor = bitarray(self.total_bits)
+        self.vetor.setall(0)
 
     def gerar_posicoes(self, identificador):
         return iter(gerar_posicoes(identificador, self.total_bits, self.quantidade_hashes))

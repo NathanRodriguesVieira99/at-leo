@@ -99,7 +99,7 @@ def executar_configuracao(
     tempo_consultas = perf_counter() - inicio
     return {
         "taxa_desejada": taxa,
-        "memoria_filtro_mib": len(filtro.vetor) / (1024 ** 2),
+        "memoria_filtro_mib": filtro.vetor.nbytes / (1024 ** 2),
         "tempo_historico_segundos": tempo_historico,
         "tempo_consultas_segundos": tempo_consultas,
         "consultas_processadas": metricas.consultas,

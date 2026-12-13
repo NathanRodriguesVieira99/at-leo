@@ -1,33 +1,18 @@
-"""As funções usadas nas células do caderno e pelo filtro do trio."""
-
-import hashlib
+import mmh3
 import math
 
 
-def localizar(posicao):
-    indice_do_byte = posicao // 8
-    casa_no_byte = posicao % 8
-    return indice_do_byte, casa_no_byte
-
-
 def marcar_posicao(vetor, posicao):
-    indice_do_byte, casa_no_byte = localizar(posicao)
-    mascara = 1 << casa_no_byte
-    vetor[indice_do_byte] |= mascara
+    vetor[posicao] = 1
 
 
 def verificar_posicao(vetor, posicao):
-    indice_do_byte, casa_no_byte = localizar(posicao)
-    mascara = 1 << casa_no_byte
-    return (vetor[indice_do_byte] & mascara) != 0
+    return bool(vetor[posicao])
 
 
 def calcular_posicao(identificador, indice, total_bits):
-    entrada = f"{indice}:{identificador}"
-    resumo = hashlib.sha256(entrada.encode("utf-8")).digest()
-    numero = int.from_bytes(resumo, "big")
-    posicao = numero % total_bits
-    return posicao
+    numero = mmh3.hash(identificador, seed=indice, signed=False)
+    return numero % total_bits
 
 
 def gerar_posicoes(identificador, total_bits, quantidade_hashes):
